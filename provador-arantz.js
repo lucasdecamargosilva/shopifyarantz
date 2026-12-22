@@ -1676,7 +1676,7 @@ setInterval(function(){var el=document.getElementById('q-step-error');if(!el)ret
                     const _txt = restantes + (restantes === 1 ? ' prova restante hoje' : ' provas restantes hoje');
                     _els.forEach(el => { el.textContent = _txt; el.classList.remove('is-warn'); });
                 } else {
-                    _els.forEach(el => { el.textContent = 'Limite de provas de hoje atingido. Volte amanhã.'; el.classList.add('is-warn'); });
+                    _els.forEach(el => { el.textContent = 'Limite de provas de hoje atingido. Pague R$ 1 no Pix para mais uma.'; el.classList.add('is-warn'); });
                 }
             } catch(_) { _els.forEach(el => { el.textContent = ''; el.classList.remove('is-warn'); }); }
         }
@@ -1873,14 +1873,6 @@ setInterval(function(){var el=document.getElementById('q-step-error');if(!el)ret
         }
 
         async function createPixAndPoll() {
-            /* PIX_DESATIVADO: prova extra via PIX removida - mostra so mensagem de volte amanha. */
-            try {
-                var _ph = document.getElementById('q-step-photo'); if (_ph) _ph.style.display = 'none';
-                var _lb = document.getElementById('q-loading-box'); if (_lb) _lb.style.display = 'none';
-                var _pix = document.getElementById('q-step-pix');
-                if (_pix) { _pix.style.display = 'block'; _pix.innerHTML = '<h2>Limite de hoje atingido</h2><p class="q-pix-subtitle" style="text-align:center;">Voc&ecirc; j&aacute; usou suas provas de hoje.<br>Volte amanh&atilde; para experimentar mais &oacute;culos! &#128522;</p>'; }
-            } catch (e) {}
-            return;
             showPixScreen();
             try {
                 let pix;
@@ -2109,7 +2101,7 @@ const fd = new FormData();
                     const data = await res.json();
                     if (data.limited || data.error === 'limite_diario') {
                         try { document.getElementById('q-loading-box').style.display = 'none'; } catch (_) {}
-                        alert('Você atingiu o limite de provas de hoje. Volte amanhã.'); try { uploadStep.style.display = 'flex'; genBtn.disabled = false; } catch (_) {}
+                        createPixAndPoll();
                         return;
                     }
                     if (data.error) {
@@ -2185,7 +2177,7 @@ const fd = new FormData();
                 if (data.limited) {
             try { document.getElementById('q-loading-box').style.display = 'none'; } catch (_) {}
                     genBtn.disabled = false;
-                    alert('Você atingiu o limite de provas de hoje. Volte amanhã.'); try { uploadStep.style.display = 'flex'; genBtn.disabled = false; } catch (_) {}
+                    createPixAndPoll();
                     return;
                 }
             } catch (_) {
