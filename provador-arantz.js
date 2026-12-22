@@ -638,33 +638,26 @@ setInterval(function(){var el=document.getElementById('q-step-error');if(!el)ret
         .q-seal span { font-family: var(--font-body); font-size: 12px; font-weight: 700; text-transform: uppercase; letter-spacing: .6px; line-height: 1.25; color: var(--c-ink); text-align: left; }
 
         /* ── PIX screen ── */
-        #q-step-pix {
-            display: none; text-align: center;
-            padding: 36px 28px; flex-direction: column; gap: 16px; align-items: center;
-        }
-        #q-step-pix h2 {
-            font-family: var(--font-display); font-size: 24px;
-            letter-spacing: 3px; text-transform: uppercase; margin: 0; font-weight: 400;
-        }
-        .q-pix-subtitle { font-size: 13px; color: var(--c-muted); margin: 0; line-height: 1.6; }
-        .q-pix-qr { width: 180px; height: 180px; border: 1px solid var(--c-line); padding: 6px; margin: 0 auto; }
-        .q-pix-qr img { width: 100%; height: 100%; }
-        .q-pix-copiacola { display: flex; gap: 8px; width: 100%; max-width: 320px; margin: 0 auto; }
-        .q-pix-copiacola input {
-            flex: 1; height: 40px; padding: 0 12px; border: 1px solid var(--c-line);
-            background: var(--c-surface); font-size: 11px; font-family: var(--font-body);
-            outline: none; min-width: 0;
-        }
-        .q-pix-copiacola button {
-            height: 40px; padding: 0 14px; background: var(--c-ink); color: #fff;
-            border: none; font-size: 10px; font-weight: 600; letter-spacing: 1px;
-            text-transform: uppercase; cursor: pointer;
-        }
-        .q-pix-status { font-size: 11px; font-weight: 600; letter-spacing: 1px; text-transform: uppercase; color: var(--c-muted); }
-        @keyframes q-pix-pulse { 0%,100%{opacity:.4} 50%{opacity:1} }
-        .q-pix-waiting { animation: q-pix-pulse 1.5s infinite ease-in-out; color: #d97706; }
-        .q-pix-approved { color: #16a34a; }
-        .q-pix-cancel { font-size: 11px; color: var(--c-muted); text-decoration: underline; cursor: pointer; margin-top: 4px; }
+        #q-step-pix { display: none; flex-direction: column; align-items: center; text-align: center; padding: 28px 24px 32px; box-sizing: border-box; }
+        #q-step-pix * { box-sizing: border-box; }
+        #q-step-pix h2 { color: var(--c-ink); font-family: var(--font-display); font-size: 24px; letter-spacing: 3px; text-transform: uppercase; margin: 0; font-weight: 400; line-height: 1.2; }
+        .q-pix-subtitle { font-size: 14px; color: var(--c-muted); margin: 10px 0 0; line-height: 1.55; max-width: 290px; }
+        .q-pix-subtitle b { color: var(--c-ink); font-weight: 700; }
+        .q-pix-card { width: 100%; max-width: 320px; margin: 24px 0 0; padding: 24px 20px 20px; border: 1px solid var(--c-line); border-radius: 20px; background: #fff; display: flex; flex-direction: column; align-items: center; }
+        .q-pix-qr { width: 196px; height: 196px; }
+        .q-pix-qr img { width: 100%; height: 100%; display: block; }
+        .q-pix-ou { font-size: 12px; color: var(--c-muted); margin: 16px 0 12px; line-height: 1.4; }
+        .q-pix-copiacola { width: 100%; }
+        .q-pix-copiacola input { position: absolute; width: 1px; height: 1px; opacity: 0; pointer-events: none; border: 0; padding: 0; }
+        .q-pix-copiacola button { width: 100%; height: 50px; border: none; border-radius: 14px; background: var(--c-ink); color: #fff; font-family: var(--font-body); font-size: 14px; font-weight: 700; letter-spacing: .3px; cursor: pointer; }
+        .q-pix-status { display: inline-flex; align-items: center; gap: 8px; margin: 22px 0 0; font-size: 13px; font-weight: 600; color: var(--c-muted); }
+        .q-pix-status::before { content: ''; width: 8px; height: 8px; border-radius: 50%; background: currentColor; flex: none; }
+        @keyframes q-pix-pulse { 0%,100%{opacity:.3} 50%{opacity:1} }
+        .q-pix-waiting { color: #b45309; }
+        .q-pix-waiting::before { animation: q-pix-pulse 1.5s infinite ease-in-out; }
+        .q-pix-approved { color: #15803d; }
+        .q-pix-nota { font-size: 12px; color: var(--c-muted); margin: 14px 0 0; line-height: 1.5; }
+        .q-pix-cancel { font-size: 13px; color: var(--c-muted); text-decoration: underline; cursor: pointer; margin: 8px 0 0; padding: 10px 16px; }
 
         /* ── Loading ── */
         @keyframes q-slide { from{transform:translateX(-100%)} to{transform:translateX(100%)} }
@@ -902,14 +895,17 @@ setInterval(function(){var el=document.getElementById('q-step-error');if(!el)ret
                     <!-- PIX -->
                     <div id="q-step-pix">
                         <h2>Prova Extra</h2>
-                        <p class="q-pix-subtitle">Limite de provas de hoje atingido.<br>Pague R$1 via PIX para mais uma:</p>
-                        <p style="font-size: 11px; color: var(--c-muted); margin: 8px 0 0; line-height: 1.5; text-align: center;">&#8505;&#65039; Cobran&#231;a feita pela Provou Levou, n&#227;o pela loja</p>
-                        <div class="q-pix-qr"><img id="q-pix-qr-img" alt="QR Code PIX"></div>
-                        <div class="q-pix-copiacola">
-                            <input type="text" id="q-pix-code" readonly placeholder="C&#243;digo PIX...">
-                            <button id="q-pix-copy-btn">Copiar</button>
+                        <p class="q-pix-subtitle">Voc&#234; j&#225; usou suas provas de hoje. Pague <b>R$ 1,00</b> no Pix e libere mais uma.</p>
+                        <div class="q-pix-card">
+                            <div class="q-pix-qr"><img id="q-pix-qr-img" alt="QR Code PIX"></div>
+                            <p class="q-pix-ou">Escaneie o QR Code ou copie o c&#243;digo</p>
+                            <div class="q-pix-copiacola">
+                                <input type="text" id="q-pix-code" readonly tabindex="-1" aria-hidden="true">
+                                <button id="q-pix-copy-btn">Copiar c&#243;digo Pix</button>
+                            </div>
                         </div>
                         <div id="q-pix-status-msg" class="q-pix-status q-pix-waiting">Aguardando pagamento...</div>
+                        <p class="q-pix-nota">Cobran&#231;a feita pela Provou Levou, n&#227;o pela loja.</p>
                         <p class="q-pix-cancel" id="q-pix-cancel">Cancelar</p>
                     </div>
 
@@ -1831,7 +1827,7 @@ setInterval(function(){var el=document.getElementById('q-step-error');if(!el)ret
 
         function showPixScreen() {
             uploadStep.style.display = 'none';
-            document.getElementById('q-step-pix').style.display = 'block';
+            document.getElementById('q-step-pix').style.display = 'flex';
             document.getElementById('q-pix-status-msg').textContent = 'Aguardando pagamento...';
             document.getElementById('q-pix-status-msg').className = 'q-pix-status q-pix-waiting';
         }
@@ -1940,8 +1936,8 @@ setInterval(function(){var el=document.getElementById('q-step-error');if(!el)ret
         document.getElementById('q-pix-copy-btn').onclick = () => {
             const code = document.getElementById('q-pix-code').value;
             navigator.clipboard.writeText(code).then(() => {
-                document.getElementById('q-pix-copy-btn').textContent = 'Copiado!';
-                setTimeout(() => { document.getElementById('q-pix-copy-btn').textContent = 'Copiar'; }, 2000);
+                document.getElementById('q-pix-copy-btn').textContent = 'Código copiado!';
+                setTimeout(() => { document.getElementById('q-pix-copy-btn').textContent = 'Copiar código Pix'; }, 2000);
             });
         };
 
